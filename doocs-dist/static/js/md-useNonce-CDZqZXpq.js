@@ -1,0 +1,1 @@
+import{E as e}from"./md-Teleport-BQY-63KN.js";import{pt as t,v as n}from"./md-vendor_vue-f4CnIhY_.js";function r(r){let i=e({nonce:t()});return n(()=>r?.value||i.nonce?.value)}export{r as t};

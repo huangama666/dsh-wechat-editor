@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="keywords" content="md,markdown,markdown-editor,wechat,official-account,yanglbme,doocs" />
+    <meta name="description" content="Wechat Markdown Editor | 一款高度简洁的微信 Markdown 编辑器" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>微信 Markdown 编辑器 | Doocs</title>
+    <link rel="shortcut icon" href="./favicon.png" />
+    <link rel="apple-touch-icon-precomposed" href="./favicon.png" />
+    <style>html,body{height:100%;margin:0;overflow:hidden}.loading{z-index:99999;color:#171717;background-color:#fff;flex-direction:column;justify-content:center;align-items:center;font-size:18px;display:flex;position:fixed;inset:0}html.dark .loading{color:#fafafa;background-color:#141414}.loading:before{content:url(favicon.png);width:100px;height:100px;margin-bottom:26px}.loading strong,.loading .txt{color:inherit}.loading .txt{position:absolute;bottom:10%}.loading .txt:after{content:"...";animation:1.5s steps(4,end) infinite dots}@keyframes dots{0%{content:" "}25%{content:"."}50%{content:".."}75%{content:"..."}}</style>
+    <script>
+      ;(function () {
+        const LOCALE_KEY = 'locale'
+
+        window.__MD_LOADER_TEXT__ = {
+          'zh-CN': {
+            tagline: '致力于让 Markdown 编辑更简单',
+            loading: '正在加载编辑器',
+            timeout: '加载时间过长，请尝试刷新页面或按 F12 查看控制台是否有异常信息',
+            title: '微信 Markdown 编辑器 | Doocs',
+            description: 'Wechat Markdown Editor | 一款高度简洁的微信 Markdown 编辑器',
+          },
+          'zh-TW': {
+            tagline: '致力於讓 Markdown 編輯更簡單',
+            loading: '正在載入編輯器',
+            timeout: '載入時間過長，請嘗試重新整理頁面或按 F12 檢視控制台是否有異常資訊',
+            title: '微信 Markdown 編輯器 | Doocs',
+            description: 'Wechat Markdown Editor | 一款高度簡潔的微信 Markdown 編輯器',
+          },
+          'en-US': {
+            tagline: 'Making Markdown editing simpler',
+            loading: 'Loading editor',
+            timeout:
+              'Loading is taking too long. Try refreshing the page or press F12 to check the console for errors.',
+            title: 'WeChat Markdown Editor | Doocs',
+            description: 'Wechat Markdown Editor | A minimalist Markdown editor for WeChat Official Accounts',
+          },
+          'ja-JP': {
+            tagline: 'Markdown 編集をもっとシンプルに',
+            loading: 'エディターを読み込み中',
+            timeout: '読み込みに時間がかかっています。ページを更新するか、F12 でコンソールのエラーを確認してください。',
+            title: '微信 Markdown エディター | Doocs',
+            description: 'Wechat Markdown Editor | 微信公式アカウント向けのシンプルな Markdown エディター',
+          },
+        }
+
+        function normalizeLocale(value) {
+          if (value === 'zh-CN' || value === 'zh-TW' || value === 'en-US' || value === 'ja-JP') return value
+          if (typeof value === 'string') {
+            const lower = value.toLowerCase()
+            if (lower === 'zh-tw' || lower === 'zh-hk' || lower === 'zh-mo' || lower.startsWith('zh-hant'))
+              return 'zh-TW'
+            if (lower.startsWith('zh')) return 'zh-CN'
+            if (lower.startsWith('ja')) return 'ja-JP'
+            if (lower.startsWith('en')) return 'en-US'
+          }
+          return null
+        }
+
+        function detectFromNavigator() {
+          const languages = navigator.languages?.length ? navigator.languages : [navigator.language]
+          for (const language of languages) {
+            const normalized = normalizeLocale(language)
+            if (normalized) return normalized
+          }
+          return 'zh-CN'
+        }
+
+        function readLocaleFromLocalStorage() {
+          try {
+            return normalizeLocale(localStorage.getItem(LOCALE_KEY))
+          } catch {
+            return null
+          }
+        }
+
+        window.__MD_APPLY_LOADER_LOCALE__ = function applyLoaderLocale(locale) {
+          const text = window.__MD_LOADER_TEXT__[locale] || window.__MD_LOADER_TEXT__['zh-CN']
+          document.documentElement.lang = locale
+          document.title = text.title
+
+          const description = document.querySelector('meta[name="description"]')
+          if (description) description.setAttribute('content', text.description)
+
+          const loader = document.getElementById('app-initial-loader')
+          if (!loader) return
+
+          const tagline = loader.querySelector('strong')
+          const loading = loader.querySelector('.txt')
+          const timeout = loader.querySelector('.timeout-tip')
+          if (tagline) tagline.textContent = text.tagline
+          if (loading) loading.textContent = text.loading
+          if (timeout) timeout.textContent = text.timeout
+        }
+
+        window.__MD_BOOT_LOCALE__ = readLocaleFromLocalStorage() || detectFromNavigator()
+
+        const theme = localStorage.getItem('vueuse-color-scheme') ?? 'auto'
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (theme === 'dark' || (theme === 'auto' && prefersDark)) {
+          document.documentElement.classList.add('dark')
+        }
+      })()
+    </script>
+    <script type="module" crossorigin src="./static/js/md-index-Db_dlCCX.js"></script>
+    <link rel="modulepreload" crossorigin href="./static/js/md-vendor_vue-f4CnIhY_.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-vue-i18n-CMl1F08G.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-preload-helper-DclECHGd.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-translate-CbEzYwnK.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-configs-Dp-qSeXn.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-lib-XXDSWuG2.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-storage-DpmJEW8p.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-locale-CGyHGLFb.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-rolldown-runtime-COiEfhsA.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-codemirror-DWxT_Mi9.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-createLucideIcon-sv5rmHB_.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-clock-BZfmgWh7.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-utils-Bzu-cyav.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-MenuSeparator-BPXeq3jq.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-eye-DMJojdfc.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-file-text-Cc4OUhBD.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-keyboard-Cf3JqG9A.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-log-in-B3-fm4IO.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-config-dSJN3Gav.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-oauth-FqA0gWif.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-auth-CDxm-GdC.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-client-CTOXjCd3.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-vendor_vueuse-OTTRLQWQ.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-highlight-BMnXdw5F.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-purify.es-B9ve_eFf.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-browser-DDHLSmWv.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-extensions-gFsodsVA.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-editor-DURuYrmr.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-ui-PVs5nU-X.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-emojiPack-Cu-4-p0i.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-user-DrTdWZxY.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-button-GBP8oJ7G.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-Teleport-BQY-63KN.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-usePrimitiveElement-CDcfBv7U.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-Collection-BP_DhF-D.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-PopperContent-9PagDN36.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-marketplace-Be3tIk1o.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-confirm-DJ-RKyW-.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-DialogTitle-CnpGxpY6.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-DialogDescription-D9i-4SZ7.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-AlertDialogTitle-NenJbGFa.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-search-DLxh1ya9.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-VisuallyHidden-CxSQVB6L.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-TooltipTrigger-BzOSr8dh.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-default-content-DOKlGBW_.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-post-_8wftgGP.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-chevron-right-BrxDCP0i.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-ai-service-options-D1zfViM3.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-aiConfig-ntN5Szsr.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-template-QpHpxpgk.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-sync-RkMSVf6_.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-loader-circle-BOasAlWn.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-useSyncStatusMeta-DHWOd3LJ.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-RovingFocusGroup-Dw69U7sS.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-MenuPortal-BWLQ3GMW.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-RovingFocusItem-DIngdq7K.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-copy-CDf-Ko_y.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-palette-BFHLZ4KV.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-useEditorRefresh-C65U6gSw.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-markdown-DnZH3sq9.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-export-DtOGcQCE.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-_plugin-vue_export-helper-BDNMzG2s.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-refresh-cw-D1CWJGuw.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-replace-D5OSMRf-.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-trash-sDPOKclY.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-wand-sparkles-Dlceb804.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-useLocalizedStyleOptions-CUW590hw.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-slashCommands-CRPfELBE.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-clipboard-BObaIn80.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-download-BKDABUrX.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-folder-open-ZB0Q34eY.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-package-6Zgp0VZv.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-settings-Bhpd1E1c.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-upload-B3vpJ1w-.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-index.esm-BInuaelE.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-square-function-t5sdLXg1.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-heart-BTZcluOm.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-circle-question-mark-D3Vz_gs9.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-blocks-BQxxfw1_.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-image-DZLmSHVE.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-face-slightly-smiling-FcEClby9.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-formula-BHWH4bVU.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-check-BAWeYhvG.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-MenuRadioItem-BDE75r9D.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-circle-BJoQHGCe.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-store-Dcyv4HCY.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-nullish-DHihWhf5.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-Progress-B7AD-iYs.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-useImageUploader-Cme7cRal.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-table-CyBQSqkg.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-useLocalizedBuiltinComponents-XUWyFzRK.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-provider-registry-D5ciwVbv.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-validate-image-U2YNUb_G.js">
+    <link rel="modulepreload" crossorigin href="./static/js/md-useNonce-CDZqZXpq.js">
+    <link rel="stylesheet" crossorigin href="./static/css/md-Progress-DKm73uaH.css">
+    <link rel="stylesheet" crossorigin href="./static/css/md-index-_rI7c87p.css">
+  </head>
+
+  <body>
+    <noscript>
+      <strong>Please enable JavaScript to continue.</strong>
+    </noscript>
+    <div id="app-initial-loader" class="loading">
+      <strong></strong>
+      <p class="txt"></p>
+      <p class="timeout-tip" style="display: none; color: #e53935; font-size: 16px; margin-top: 2em"></p>
+    </div>
+    <script>
+      window.__MD_APPLY_LOADER_LOCALE__(window.__MD_BOOT_LOCALE__ || 'zh-CN')
+    </script>
+    <div id="app"></div>
+    <script>
+      const loader = document.getElementById('app-initial-loader')
+      setTimeout(() => {
+        const tip = loader?.querySelector('.timeout-tip')
+        if (tip) {
+          tip.style.display = 'block'
+        }
+      }, 30000)
+    </script>
+  </body>
+</html>
