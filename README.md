@@ -25,3 +25,7 @@ Harness 对话中也可选择 [wechat-article-pro 技能](skills/wechat-article-
 ## 源码与构建
 
 [doocs/DshLayout.vue](doocs/DshLayout.vue) 是智能排版的编辑器集成，[doocs-dist](doocs-dist/) 是可直接安装的前端产物。重新构建时，在[固定 Doocs 版本](https://github.com/doocs/md/tree/ef72ea2d9d1581a4db383bf3f1a848fd60bc2f57)的源码检出内运行 `pnpm install --frozen-lockfile --filter @md/web... --ignore-scripts`。回到本仓库执行 `npm run build:doocs -- /绝对路径/doocs`。构建产物保留 [Doocs 上游许可证](doocs-dist/DOOCS-LICENSE.txt)。
+
+## 署名
+
+黄啊码负责此 Harness 插件的打包与维护，微信号为 `ama-huangama`。
